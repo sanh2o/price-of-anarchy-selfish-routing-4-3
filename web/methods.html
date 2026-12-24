@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Price of Anarchy: The 4/3 Traffic Tax</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #436</div>
+  <h1>How Price of Anarchy: The 4/3 Traffic Tax is computed</h1>
+  <p class="thesis">Exact Roughgarden–Tardos (2002) tight Price of Anarchy bound for polynomial latency functions of degree p: PoA(p) = (p+1)^(1 + 1/p) / ((p+1)^(1 + 1/p) − p).</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">PoA(p) = 1 / (1 − p · (p + 1)^(-(p + 1) / p))<br>p = 1 (linear): PoA = 4/3 ≈ 1.333<br>p = 4 (US BPR highway curve): PoA ≈ 2.151</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Roughgarden &amp; Tardos (2002), JACM 49:236:</strong> How bad is selfish routing? — exact tight polynomial PoA bound.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Represents worst-case network topology; real city road networks typically suffer ~10–30% selfish-routing gap.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "PoA = 4/3", "brandSub": "Selfish Routing Theorem", "repo": "https://github.com/sanh2o/price-of-anarchy-selfish-routing-4-3", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

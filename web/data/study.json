@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 436,
+    "slug": "price-of-anarchy-selfish-routing-4-3",
+    "title": "Price of Anarchy: The 4/3 Traffic Tax",
+    "question": "How much slower is a city when every driver picks their OWN fastest GPS route instead of obeying a central traffic planner?",
+    "parent": "MargaGrid",
+    "section": "X",
+    "section_name": "Weird money, game theory & freakonomics audits",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "degrees": [
+    {
+      "name": "Linear latency (p=1)",
+      "p": 1
+    },
+    {
+      "name": "Quadratic (p=2)",
+      "p": 2
+    },
+    {
+      "name": "Cubic (p=3)",
+      "p": 3
+    },
+    {
+      "name": "BPR Highway (p=4)",
+      "p": 4
+    },
+    {
+      "name": "Steep cliff (p=6)",
+      "p": 6
+    }
+  ]
+}

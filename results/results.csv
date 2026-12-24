@@ -1,0 +1,6 @@
+latency,p,poa,tax_pct
+"Linear latency (p=1)",1,1.3333,33.33
+"Quadratic (p=2)",2,1.6258,62.58
+"Cubic (p=3)",3,1.8956,89.56
+"BPR Highway (p=4)",4,2.1505,115.05
+"Steep cliff (p=6)",6,2.6297,162.97

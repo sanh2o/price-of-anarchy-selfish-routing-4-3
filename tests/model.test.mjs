@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { poaPoly, anarchyTaxPct } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('linear p=1 PoA = exact 4/3', () => assert.ok(Math.abs(poaPoly(1) - 4 / 3) < 1e-9));
+test('quadratic p=2 PoA ~1.626', () => assert.ok(Math.abs(poaPoly(2) - 1.6257) < 0.01));
+test('cubic p=3 PoA ~1.896', () => assert.ok(Math.abs(poaPoly(3) - 1.896) < 0.01));
+test('BPR p=4 PoA ~2.151', () => assert.ok(Math.abs(poaPoly(4) - 2.151) < 0.01));
+test('PoA increases monotonically with p', () => assert.ok(poaPoly(6) > poaPoly(4) && poaPoly(4) > poaPoly(2) && poaPoly(2) > poaPoly(1)));
+test('anarchyTaxPct at p=1 = 33.33%', () => assert.ok(Math.abs(anarchyTaxPct(1) - 33.333) < 0.05));
+test('anarchyTaxPct at p=4 > 110%', () => assert.ok(anarchyTaxPct(4) > 110));
+test('PoA always > 1', () => assert.ok(poaPoly(0.5) > 1));
+test('p=6 exceeds 2.6x', () => assert.ok(poaPoly(6) > 2.6));
+test('tiny p approaches 1.0', () => assert.ok(poaPoly(0.1) < 1.1));
+test('degrees sorted ascending', () => { for (let i = 0; i < 4; i++) assert.ok(data.degrees[i].p < data.degrees[i + 1].p); });
+test('dataset has 5 polynomial degrees', () => assert.equal(data.degrees.length, 5));
